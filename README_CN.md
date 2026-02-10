@@ -1,15 +1,23 @@
 # Gemini Exporter
 
-将你的 Google Gemini 对话历史导出为独立的 JSON 文件。
-
-通过 [Playwright](https://playwright.dev/python/) 以 CDP 协议连接本机 Chrome，配合 [AI Chat Exporter](https://chromewebstore.google.com/detail/ai-chat-exporter/kelemnkmkfnoifepomdbiakpjmnfkgcl) 浏览器插件逐条导出对话。
+批量导出你的 Google Gemini 全部对话历史，每条对话保存为一个 JSON 文件。
 
 > **[English README](README.md)**
 
+## 背景
+
+主流 AI 聊天工具（ChatGPT、Claude 等）都提供了方便的批量导出功能，但 **Google Gemini 不行**。官方的 Google Takeout 导出的只是精简的 prompt-response 对，内容经常被截断，远不是完整的对话记录。
+
+浏览器插件 [AI Chat Exporter](https://chromewebstore.google.com/detail/ai-chat-exporter/kelemnkmkfnoifepomdbiakpjmnfkgcl) 可以高质量地导出单条对话（感谢开发者！），但它需要你手动逐条打开、逐条导出——如果你有几百条对话，这根本不现实。
+
+**Gemini Exporter 就是为了解决这个问题。** 它自动化整个流程：滚动侧边栏发现所有对话，然后驱动 AI Chat Exporter 插件逐条全选、导出——全程无需手动操作。最终每条对话生成一个 JSON 文件，方便备份、迁移或数据分析。
+
 ## 工作流程
 
-1. **第一阶段** — 滚动 Gemini 侧边栏，收集所有对话链接
-2. **第二阶段** — 逐条打开对话，用 AI Chat Exporter 插件全选消息并导出为 JSON
+通过 [Playwright](https://playwright.dev/python/) 以 CDP 协议连接本机 Chrome，配合 [AI Chat Exporter](https://chromewebstore.google.com/detail/ai-chat-exporter/kelemnkmkfnoifepomdbiakpjmnfkgcl) 插件完成实际导出：
+
+1. **第一阶段 — 发现** — 滚动 Gemini 侧边栏，收集所有对话链接
+2. **第二阶段 — 导出** — 逐条打开对话，用插件全选消息并导出为 JSON
 
 每条对话保存为 `gemini_export/{对话ID}.json`。
 

@@ -1,15 +1,23 @@
 # Gemini Exporter
 
-Export your Google Gemini conversation history to individual JSON files.
-
-Uses [Playwright](https://playwright.dev/python/) to automate Chrome via CDP and the [AI Chat Exporter](https://chromewebstore.google.com/detail/ai-chat-exporter/kelemnkmkfnoifepomdbiakpjmnfkgcl) browser extension to export each conversation.
+Batch-export your entire Google Gemini conversation history to individual JSON files.
 
 > **[中文说明 / Chinese README](README_CN.md)**
 
+## Background
+
+Most mainstream AI chatbots (ChatGPT, Claude, etc.) provide straightforward ways to bulk-export your conversation data. **Google Gemini does not.** The official Google Takeout export only gives you stripped-down prompt–response pairs with truncated content — far from a complete archive.
+
+Browser extensions like [AI Chat Exporter](https://chromewebstore.google.com/detail/ai-chat-exporter/kelemnkmkfnoifepomdbiakpjmnfkgcl) do an excellent job of exporting a *single* conversation with full fidelity (thanks to the developers!). But they require you to manually open and export each conversation one by one — not practical if you have hundreds of chats.
+
+**Gemini Exporter bridges this gap.** It automates the entire workflow: scrolling through your sidebar to discover every conversation, then driving the AI Chat Exporter extension to select-all and export each one — fully unattended. The result is one JSON file per conversation, ready for backup, migration, or analysis.
+
 ## How It Works
 
-1. **Phase 1** — Scrolls through the Gemini sidebar to discover all conversation links
-2. **Phase 2** — Opens each conversation, uses the AI Chat Exporter extension to select all messages, and exports them as a JSON file
+It uses [Playwright](https://playwright.dev/python/) to connect to your local Chrome via CDP, and the [AI Chat Exporter](https://chromewebstore.google.com/detail/ai-chat-exporter/kelemnkmkfnoifepomdbiakpjmnfkgcl) extension to do the actual exporting:
+
+1. **Phase 1 — Discover** — Scrolls through the Gemini sidebar to collect all conversation links
+2. **Phase 2 — Export** — Opens each conversation, uses the extension to select all messages, and exports them as a JSON file
 
 Each conversation is saved as `gemini_export/{conversation_id}.json`.
 
