@@ -1,0 +1,8 @@
+gemini_export/
+*.json
+failed_export_links_*.txt
+__pycache__/
+*.pyc
+*.pyo
+.env
+.venv/
